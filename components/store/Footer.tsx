@@ -1,0 +1,1 @@
+export function Footer() { return <footer className="border-t border-white/10 py-8 text-center text-sm text-white/50"><p>GunStore - Premium Tanpa Mahal. Harga final, tanpa biaya tersembunyi.</p><p className="mt-2">Akun private, garansi, pengiriman otomatis di web.</p></footer>; }
