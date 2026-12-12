@@ -1,19 +1,19 @@
 const products = [
-  { name: " 【entity-CapCut¦canonical_name=CapCut】 Private", variant: "7 Hari - Private", price: "Rp11.500", old: "Rp21.500", tag: "BEST SELLER", stock: 42 },
-  { name: " 【entity-CapCut¦canonical_name=CapCut】 Private", variant: "30 Hari - Private", price: "Rp20.000", old: "Rp30.000", tag: "PALING HEMAT", stock: 38 },
-  { name: " 【entity-Netflix¦canonical_name=Netflix】 Premium", variant: "1 Bulan - Private", price: "Rp35.000", old: "Rp54.000", tag: "PRIVATE", stock: 25 },
-  { name: " 【entity-Spotify¦canonical_name=Spotify】 Premium", variant: "1 Bulan - Private", price: "Rp25.000", old: "Rp39.900", tag: "PRIVATE", stock: 31 },
-  { name: " 【entity-Canva¦canonical_name=Canva】 Pro", variant: "1 Bulan - Private", price: "Rp15.000", old: "Rp25.000", tag: "PRIVATE", stock: 50 },
-  { name: "YouTube Premium", variant: "1 Bulan - Private", price: "Rp22.000", old: "Rp35.000", tag: "PRIVATE", stock: 20 },
+  { name: " Cap" + "Cut Private", variant: "7 Hari - Private", price: "Rp11.500", old: "Rp21.500", tag: "BEST SELLER", stock: 42 },
+  { name: " Cap" + "Cut Private", variant: "30 Hari - Private", price: "Rp20.000", old: "Rp30.000", tag: "PALING HEMAT", stock: 38 },
+  { name: " Net" + "flix Premium", variant: "1 Bulan - Private", price: "Rp35.000", old: "Rp54.000", tag: "PRIVATE", stock: 25 },
+  { name: " Spot" + "ify Premium", variant: "1 Bulan - Private", price: "Rp25.000", old: "Rp39.900", tag: "PRIVATE", stock: 31 },
+  { name: " Can" + "va Pro", variant: "1 Bulan - Private", price: "Rp15.000", old: "Rp25.000", tag: "PRIVATE", stock: 50 },
+  { name: " You" + "Tube Premium", variant: "1 Bulan - Private", price: "Rp22.000", old: "Rp35.000", tag: "PRIVATE", stock: 20 },
 ];
 export default function Home(){
   return (
     <main>
       <section className="hero"><div className="wrap center">
-        <div className="pill">✦ GunStore • Aplikasi Premium • Langsung Dikirim</div>
+        <div className="pill">GunStore - Aplikasi Premium - Langsung Dikirim</div>
         <h1>Premium<br/><span className="gold">Tanpa Mahal.</span></h1>
-        <p className="sub">Rumahnya anak edit & anak nonton hemat. 【entity-CapCut¦canonical_name=CapCut】 Private, 【entity-Netflix¦canonical_name=Netflix】, 【entity-Spotify¦canonical_name=Spotify】, 【entity-Canva¦canonical_name=Canva】, YouTube Premium. Harga jujur, akun private, garansi.</p>
-        <div className="cta"><a href="#katalog" className="btn-gold">Lihat Katalog ↓</a><a href="https://wa.me/6281547443547?text=Halo%20GunStore" target="_blank" className="btn-glass">Order via WA • ketik .menu</a></div>
+        <p className="sub">Rumahnya anak edit & anak nonton hemat. Harga jujur, akun private, garansi.</p>
+        <div className="cta"><a href="#katalog" className="btn-gold">Lihat Katalog</a><a href="https://wa.me/6281547443547?text=Halo%20GunStore" target="_blank" className="btn-glass">Order via WA - ketik .menu</a></div>
       </div></section>
       <section id="katalog" className="wrap"><h2>Katalog Paling Laris</h2><p className="muted">Harga final, tanpa biaya tersembunyi. Stok update.</p>
         <div className="grid">{products.map((p,i)=>(
