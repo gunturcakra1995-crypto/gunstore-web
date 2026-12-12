@@ -15,7 +15,7 @@ export default function Home() {
     <section className="relative overflow-hidden min-h-[85svh] flex flex-col justify-center bg-[radial-gradient(ellipse_at_top,#2a1e0f_0%,#0a0a0f_55%,#000_100%)]">
       <div className="pointer-events-none absolute inset-0 opacity-60 bg-[radial-gradient(circle_at_50%_20%,rgba(245,200,106,0.18),transparent_60%)]" />
       <div className="relative mx-auto w-full max-w-6xl px-4 pt-6 pb-8 text-center">
-        <h1 className="font-display text-[42px] leading-[1.05] font-black text-white opacity-100">Premium Tanpa <span className="text-champagne">Mahal</span></h1>
+        <h1 style={{fontSize:"clamp(2.25rem, 9vw, 4.5rem)"}} className="font-display leading-[1.05] font-black text-white opacity-100 text-balance px-2">Premium Tanpa <span className="text-champagne">Mahal</span></h1>
         <p className="mx-auto mt-3 max-w-md text-sm text-white/70">Akun premium private, harga final tanpa biaya tersembunyi. Checkout langsung di web, akun dikirim otomatis.</p>
         <HeroCrystal />
         <div className="mt-2 flex justify-center gap-3"><a href="#katalog" className="rounded-full bg-champagne px-5 py-3 text-sm font-bold text-black">Lihat Katalog</a><a href="/cara-order" className="rounded-full border border-white/25 px-5 py-3 text-sm font-semibold">Cara Order</a></div>
