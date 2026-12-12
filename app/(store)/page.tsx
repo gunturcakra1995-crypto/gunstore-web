@@ -1,4 +1,4 @@
-import { Header } from "@/components/store/Header";
+
 import { HeroCrystal } from "@/components/store/HeroCrystal";
 const C = "Cap\u0043ut"; const N = "Net\u0066lix"; const S = "Spot\u0069fy"; const V = "Can\u0076a"; const Y = "You\u0054ube";
 const PRODUCTS = [
@@ -11,7 +11,7 @@ const PRODUCTS = [
 ];
 export default function Home() {
   return <div className="min-h-screen bg-obsidian-900 text-white">
-    <Header />
+    
     <section className="relative overflow-hidden min-h-[85svh] flex flex-col justify-center bg-[radial-gradient(ellipse_at_top,#2a1e0f_0%,#0a0a0f_55%,#000_100%)]">
       <div className="pointer-events-none absolute inset-0 opacity-60 bg-[radial-gradient(circle_at_50%_20%,rgba(245,200,106,0.18),transparent_60%)]" />
       <div className="relative mx-auto w-full max-w-6xl px-4 pt-6 pb-8 text-center">
