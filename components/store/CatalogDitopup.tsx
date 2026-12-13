@@ -1,13 +1,11 @@
+import BrandTile from "./BrandTile";
 
 "use client";
 import { useEffect, useState, useMemo } from "react";
 import WebCheckout from "@/components/WebCheckout";
 import { groupProducts } from "@/integrations/supplier/khilmi/mapper";
 const BRAND_COLOR: Record<string,string> = { "Netflix":"#E50914","Spotify":"#1DB954","CapCut":"#000000","Canva":"#8B3DFF","YouTube":"#FF0000","Disney+":"#113CCF","ChatGPT":"#10A37F","Alight Motion":"#00C2A8","Apple Music":"#A3AAAE" };
-function BrandTile({ name }: { name:string }){
-  const bg = BRAND_COLOR[name] || "#C9A227";
-  return <div style={{ width:64, height:64, borderRadius:14, background:`linear-gradient(135deg, ${bg}, #0a0a0a)`, display:"flex", alignItems:"center", justifyContent:"center", fontSize:26, fontWeight:800, color:"#F5E6B8", border:"1px solid rgba(201,162,39,.4)", boxShadow:"0 4px 16px rgba(0,0,0,.4)" }}>{name[0]||"?"}</div>;
-}
+
 function StockBadge({ stock }: { stock:number }){
   if(stock===0) return <span style={{ background:"#FF3B30", color:"#fff", padding:"3px 8px", borderRadius:20, fontSize:11, fontWeight:700 }}>Habis</span>;
   if(stock<10) return <span style={{ background:"#FFC107", color:"#000", padding:"3px 8px", borderRadius:20, fontSize:11, fontWeight:700 }}>Sisa {stock}</span>;
