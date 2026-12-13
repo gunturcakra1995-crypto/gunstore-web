@@ -1,5 +1,5 @@
 "use client";
-import Image from " next/image";
+import Image from "next/image";
 import { useState } from "react";
 import * as SimpleIcons from "simple-icons";
 function isDark(hex:string){ const h=(hex||"#C9A227").replace("#",""); const r=parseInt(h.substring(0,2),16), g=parseInt(h.substring(2,4),16), b=parseInt(h.substring(4,6),16); return (0.299*r+0.587*g+0.114*b)/255 < 0.35; }
