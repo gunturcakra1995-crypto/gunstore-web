@@ -1,50 +1,47 @@
+
 "use client";
+import { useEffect, useState, useMemo } from "react";
 import WebCheckout from "@/components/WebCheckout";
-import Link from "next/link";
-import { useEffect, useState } from "react";
-export function CatalogDitopup() {
-  const [all, setAll] = useState<any[]>([]);
-  const [q, setQ] = useState("");
-  const [tab, setTab] = useState("Semua");
-  const [selected, setSelected] = useState<any>(null);
-  useEffect(() => { fetch("/api/products").then(r => r.json()).then(j => setAll(j.products || [])).catch(() => {}); }, []);
-  const tabs = ["Semua", ...Array.from(new Set(all.map((p) => p.cat)))];
-  const filtered = all.filter((p) => (tab === "Semua" || p.cat === tab) && (p.name || "").toLowerCase().includes(q.toLowerCase()));
+import { groupProducts } from "@/integrations/supplier/khilmi/mapper";
+const BRAND_COLOR: Record<string,string> = { "Netflix":"#E50914","Spotify":"#1DB954","CapCut":"#000000","Canva":"#8B3DFF","YouTube":"#FF0000","Disney+":"#113CCF","ChatGPT":"#10A37F","Alight Motion":"#00C2A8","Apple Music":"#A3AAAE" };
+function BrandTile({ name }: { name:string }){
+  const bg = BRAND_COLOR[name] || "#C9A227";
+  return <div style={{ width:64, height:64, borderRadius:14, background:`linear-gradient(135deg, ${bg}, #0a0a0a)`, display:"flex", alignItems:"center", justifyContent:"center", fontSize:26, fontWeight:800, color:"#F5E6B8", border:"1px solid rgba(201,162,39,.4)", boxShadow:"0 4px 16px rgba(0,0,0,.4)" }}>{name[0]||"?"}</div>;
+}
+function StockBadge({ stock }: { stock:number }){
+  if(stock===0) return <span style={{ background:"#FF3B30", color:"#fff", padding:"3px 8px", borderRadius:20, fontSize:11, fontWeight:700 }}>Habis</span>;
+  if(stock<10) return <span style={{ background:"#FFC107", color:"#000", padding:"3px 8px", borderRadius:20, fontSize:11, fontWeight:700 }}>Sisa {stock}</span>;
+  return <span style={{ background:"#1DB954", color:"#fff", padding:"3px 8px", borderRadius:20, fontSize:11, fontWeight:700 }}>Stok {stock}</span>;
+}
+export function CatalogDitopup(){
+  const [all,setAll]=useState<any[]>([]); const [brands,setBrands]=useState<any[]>([]); const [q,setQ]=useState(""); const [tab,setTab]=useState("Semua"); const [loading,setLoading]=useState(true); const [selected,setSelected]=useState<any>(null);
+  useEffect(()=>{ Promise.all([fetch("/api/products").then(r=>r.json()), fetch("/api/brands").then(r=>r.json()).catch(()=>({brands:[]}))]).then(([j,b]:any)=>{ setAll(j.products||[]); setBrands(b.brands||[]); setLoading(false); }).catch(()=>setLoading(false)); fetch("/api/products").then(r=>r.json()).then(j=>{ setAll(j.products||[]); setLoading(false); }).catch(()=>setLoading(false)); },[]);
+  const grouped = useMemo(()=>groupProducts(all, brands),[all]);
+  const tabs = ["Semua", ...Array.from(new Set(grouped.map((p:any)=>p.cat)))];
+  const filtered = grouped.filter((p:any)=>(tab==="Semua"||p.cat===tab) && p.displayName.toLowerCase().includes(q.toLowerCase()));
   return (
-    <section id="katalog" className="bg-obsidian-900 py-6 text-white">
-      <div className="mx-auto max-w-6xl px-4">
-        <div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-3">
-          <span className="text-champagne">Q</span>
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cari di GunStore..." className="w-full bg-transparent text-sm text-white outline-none placeholder:text-white/40" />
+    <section id="katalog" style={{ background:"#0a0a0a", padding:"24px 0", color:"#fff" }}>
+      <div style={{ maxWidth:1100, margin:"0 auto", padding:"0 16px" }}>
+        <div style={{ display:"flex", gap:8, alignItems:"center", background:"rgba(255,255,255,.05)", borderRadius:999, padding:"10px 14px", border:"1px solid rgba(255,255,255,.08)" }}><span style={{ color:"var(--gold)" }}>Q</span><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Cari di GunStore..." style={{ flex:1, background:"transparent", border:"none", outline:"none", color:"#fff" }} /></div>
+        {/* Chip sticky di bawah header */}
+        <div style={{ position:"sticky", top:64, zIndex:30, background:"#0a0a0a", padding:"12px 0 8px", display:"flex", gap:8, overflowX:"auto", maskImage:"linear-gradient(to right, transparent, black 20px, black calc(100% - 20px), transparent)", WebkitMaskImage:"linear-gradient(to right, transparent, black 20px, black calc(100% - 20px), transparent)" }}>
+          {tabs.map((tb:any)=>(<button key={tb} onClick={()=>setTab(tb)} style={{ whiteSpace:"nowrap", padding:"7px 14px", borderRadius:999, border:"1px solid rgba(255,255,255,.12)", background:tab===tb?"var(--gold)":"rgba(255,255,255,.04)", color:tab===tb?"#000":"#fff", fontWeight:600, fontSize:13 }}>{tb}</button>))}
         </div>
-        <div className="mt-4 flex gap-2 overflow-x-auto pb-1">
-          {tabs.map((t) => (
-            <button key={t} onClick={() => setTab(t)} className={t === tab ? "shrink-0 rounded-full bg-champagne px-4 py-2.5 text-sm font-bold text-black" : "shrink-0 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white/70"}>
-              {t}
-            </button>
-          ))}
-        </div>
-        <p className="mt-3 text-sm text-white/50">{filtered.length} produk di {tab} - Harga final, stok dari VIP</p>
-        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {filtered.map((p) => (
-            <div key={p.slug} onClick={() => setSelected(p)} className="block rounded-[20px] border border-[#d4af6a]/20 bg-white/[0.03] p-3" style={{cursor:"pointer"}}>
-              <div className="flex aspect-square items-center justify-center rounded-[16px] bg-[radial-gradient(circle_at_50%_30%,rgba(212,175,106,0.35),#111)]">
-                <span className="text-3xl font-black text-champagne">{(p.name || "?")[0]}</span>
-              </div>
-              <p className="mt-3 text-[11px] text-champagne/80">{p.cat}</p>
-              <h3 className="text-[15px] font-bold leading-tight">{p.name}</h3>
-              <p className="text-xs text-white/50">{p.variant} - Stok: {p.stock}</p>
-              <div className="mt-3 flex items-end justify-between">
-                <div><p className="text-[11px] text-white/40">Mulai</p><p className="text-[15px] font-bold text-champagne">Rp{p.sell?.toLocaleString("id-ID")}</p></div>
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-champagne text-sm font-bold text-black">→</span>
-              </div>
+        <p style={{ fontSize:13, opacity:.7, margin:"8px 0" }}>{loading?"Memuat...":`${filtered.length} produk • Stok diperbarui otomatis`}</p>
+        {loading ? <div style={{ display:"grid", gridTemplateColumns:"repeat(2,1fr)", gap:12 }}>{[0,1,2,3].map(i=>(<div key={i} style={{ height:220, borderRadius:20, background:"rgba(255,255,255,.05)", animation:"fadeUp .4s" }} />))}</div> : (
+        <div style={{ display:"grid", gridTemplateColumns:"repeat(2,1fr)", gap:12 }}>
+          {filtered.map((p:any,i:number)=>(
+            <div key={p.displayName} onClick={()=>setSelected(p)} className="animate-fadeUp" style={{ animationDelay:`${i*60}ms`, display:"flex", flexDirection:"column", gap:10, padding:14, borderRadius:20, border:"1px solid rgba(201,162,39,.35)", background:"linear-gradient(160deg, rgba(255,255,255,.06), rgba(0,0,0,.6))", boxShadow:"0 8px 30px rgba(0,0,0,.35)", cursor:p.totalStock===0?"not-allowed":"pointer", transition:"transform .2s, box-shadow .2s" } as any} onMouseEnter={e=>{ (e.currentTarget as any).style.transform="translateY(-3px)"; (e.currentTarget as any).style.boxShadow="0 12px 40px rgba(201,162,39,.25)"; }} onMouseLeave={e=>{ (e.currentTarget as any).style.transform="none"; (e.currentTarget as any).style.boxShadow="0 8px 30px rgba(0,0,0,.35)"; }}>
+              <BrandTile name={p.displayName} />
+              <div style={{ fontSize:16, fontWeight:600, lineHeight:1.25 }} className="line-clamp-2">{p.displayName}</div>
+              <div style={{ fontSize:11, opacity:.7 }}>{p.variants.length} varian • {p.cat} {p.isHead && <span title={p.headInfo}>• Akun Utama</span>}</div>
+              <div><StockBadge stock={p.totalStock} /></div>
+              <div style={{ marginTop:"auto", display:"flex", justifyContent:"space-between", alignItems:"center", paddingTop:8 }}><div><div style={{ fontSize:11, opacity:.6 }}>Mulai</div><div style={{ color:"var(--gold)", fontWeight:800, fontSize:16 }}>Rp {p.minSell.toLocaleString("id-ID")}</div></div><div style={{ width:36, height:36, borderRadius:999, background:"var(--gold)", color:"#000", display:"flex", alignItems:"center", justifyContent:"center", fontWeight:800, opacity:p.totalStock===0?0.4:1 }}>→</div></div>
             </div>
           ))}
-        </div>
-        {filtered.length === 0 && <p className="mt-6 text-center text-sm text-white/50">Belum ada produk. Cek key VIP di Vercel / .env dulu.</p>}
+        </div>)}
+        <WebCheckout product={selected} onClose={()=>setSelected(null)} />
       </div>
-    <WebCheckout product={selected} onClose={() => setSelected(null)} />
-      </section>
+    </section>
   );
 }
-export default CatalogDitopup;
