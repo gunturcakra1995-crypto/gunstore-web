@@ -11,7 +11,7 @@ export function isDark(hex:string){ const h=hex.replace("#",""); const r=parseIn
 export function getLogoColor(b:Brand){ if(b.logoColor) return b.logoColor; if(isDark(b.color)) return "#FFFFFF"; return b.color; }
 export function resolveBrandId(slug:string, brands:Brand[]){ return brands.find(b=>b.slug===slug)?.id ?? null; }
 export function extractKhilmiImageCandidate(raw:any){ return raw.image || raw.icon || raw.logo || raw.thumbnail || null; }
-const NEED_TARGET = [" 【entity-netflix¦canonical_name=netflix】"," 【entity-spotify¦canonical_name=spotify】","youtube"," 【entity-disney¦canonical_name=disney】","viu"," 【entity-vidio¦canonical_name=vidio】"];
+const NEED_TARGET = [" netflix"," spotify","youtube"," disney","viu"," vidio"];
 export function parseProduct(raw:any, brands:Brand[]=[]){
   const rawName = String(raw.name||"").trim();
   let name = rawName.replace(/\b(\d+)\s*DAY\b/gi,"$1 Hari").replace(/\b(\d+)\s*BULAN\b/gi,"$1 Bulan").replace(/\b(\d+)\s*TAHUN\b/gi,"$1 Tahun");
@@ -21,7 +21,7 @@ export function parseProduct(raw:any, brands:Brand[]=[]){
   const brand = matchBrand(rawName, brands);
   if(brand) base = brand.name; else base = titleCase(base.replace(/HEAD/gi,"").trim() || base);
   const isHead = /HEAD/i.test(rawName);
-  const requiresTarget = brand ? NEED_TARGET.includes(brand.slug) : / 【entity-netflix¦canonical_name=netflix】| 【entity-spotify¦canonical_name=spotify】|youtube| 【entity-disney¦canonical_name=disney】|viu| 【entity-vidio¦canonical_name=vidio】/i.test(rawName);
+  const requiresTarget = brand ? NEED_TARGET.includes(brand.slug) : / netflix| spotify|youtube| disney|viu| vidio/i.test(rawName);
   return { id:String(raw.id||raw.slug||""), slug:String(raw.slug||raw.id||""), rawName, displayName:base, variant:variant||"Private", isHead, headInfo:isHead?"Akun utama (Head) - privasi penuh, bukan sharing":"", cat:raw.cat||raw.category||"Aplikasi Premium", sell:Number(raw.sell ?? raw.price ?? 0), stock:Number(raw.stock ?? 0), brand, brandId: brand?brand.id:null, needsLogo: !brand, khilmiImageCandidate: extractKhilmiImageCandidate(raw), requiresTarget };
 }
 export function groupProducts(list:any[], brands:Brand[]=[]){
