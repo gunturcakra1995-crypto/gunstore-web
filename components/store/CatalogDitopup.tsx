@@ -1,6 +1,6 @@
-import BrandTile from "./BrandTile";
 
 "use client";
+import BrandTile from "./BrandTile";
 import { useEffect, useState, useMemo } from "react";
 import WebCheckout from "@/components/WebCheckout";
 import { groupProducts } from "@/integrations/supplier/khilmi/mapper";
