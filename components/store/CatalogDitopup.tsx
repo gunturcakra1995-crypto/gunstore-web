@@ -1,10 +1,13 @@
 "use client";
+import WebCheckout from "@/components/WebCheckout";
+import { useState } from "react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 export function CatalogDitopup() {
   const [all, setAll] = useState<any[]>([]);
   const [q, setQ] = useState("");
   const [tab, setTab] = useState("Semua");
+  const [selected, setSelected] = useState<any>(null);
   useEffect(() => { fetch("/api/products").then(r => r.json()).then(j => setAll(j.products || [])).catch(() => {}); }, []);
   const tabs = ["Semua", ...Array.from(new Set(all.map((p) => p.cat)))];
   const filtered = all.filter((p) => (tab === "Semua" || p.cat === tab) && (p.name || "").toLowerCase().includes(q.toLowerCase()));
@@ -25,7 +28,7 @@ export function CatalogDitopup() {
         <p className="mt-3 text-sm text-white/50">{filtered.length} produk di {tab} - Harga final, stok dari VIP</p>
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
           {filtered.map((p) => (
-            <Link key={p.slug} href={"/produk/" + p.slug} className="block rounded-[20px] border border-[#d4af6a]/20 bg-white/[0.03] p-3">
+            <div key={p.slug} onClick={() => setSelected(p)} className="block rounded-[20px] border border-[#d4af6a]/20 bg-white/[0.03] p-3" style={{cursor:"pointer"}}>
               <div className="flex aspect-square items-center justify-center rounded-[16px] bg-[radial-gradient(circle_at_50%_30%,rgba(212,175,106,0.35),#111)]">
                 <span className="text-3xl font-black text-champagne">{(p.name || "?")[0]}</span>
               </div>
@@ -36,12 +39,13 @@ export function CatalogDitopup() {
                 <div><p className="text-[11px] text-white/40">Mulai</p><p className="text-[15px] font-bold text-champagne">Rp{p.sell?.toLocaleString("id-ID")}</p></div>
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-champagne text-sm font-bold text-black">→</span>
               </div>
-            </Link>
+            </div>
           ))}
         </div>
         {filtered.length === 0 && <p className="mt-6 text-center text-sm text-white/50">Belum ada produk. Cek key VIP di Vercel / .env dulu.</p>}
       </div>
-    </section>
+    <WebCheckout product={selected} onClose={() => setSelected(null)} />
+      </section>
   );
 }
 export default CatalogDitopup;
