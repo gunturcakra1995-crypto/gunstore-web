@@ -1,5 +1,5 @@
 
-import { HeroCrystal } from "@/components/store/HeroCrystal";
+import { HeroVideo } from "@/components/store/HeroVideo";
 const C = "Cap\u0043ut"; const N = "Net\u0066lix"; const S = "Spot\u0069fy"; const V = "Can\u0076a"; const Y = "You\u0054ube";
 const PRODUCTS = [
   { slug: "cap\u0063ut-private-7-hari", name: C + " Private", variant: "7 Hari - Private", compare: 21500, sell: 11500, stock: 42, badge: "BEST SELLER" },
@@ -17,7 +17,7 @@ export default function Home() {
       <div className="relative mx-auto w-full max-w-6xl px-4 pt-6 pb-8 text-center">
         <h1 style={{fontSize:"clamp(2.25rem, 9vw, 4.5rem)"}} className="font-display leading-[1.05] font-black text-white opacity-100 text-balance px-2">Premium Tanpa <span className="text-champagne">Mahal</span></h1>
         <p className="mx-auto mt-3 max-w-md text-sm text-white/70">Akun premium private, harga final tanpa biaya tersembunyi. Checkout langsung di web, akun dikirim otomatis.</p>
-        <HeroCrystal />
+        <HeroVideo />
         <div className="mt-2 flex justify-center gap-3"><a href="#katalog" className="rounded-full bg-champagne px-5 py-3 text-sm font-bold text-black">Lihat Katalog</a><a href="/cara-order" className="rounded-full border border-white/25 px-5 py-3 text-sm font-semibold">Cara Order</a></div>
         <div className="mt-4 flex flex-wrap justify-center gap-2 text-[11px]"><span className="rounded-full border border-white/15 bg-white/5 px-3 py-1">Garansi</span><span className="rounded-full border border-white/15 bg-white/5 px-3 py-1">Pengiriman Otomatis</span><span className="rounded-full border border-white/15 bg-white/5 px-3 py-1">Harga Final</span></div>
       </div>
