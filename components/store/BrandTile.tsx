@@ -6,8 +6,8 @@ export default function BrandTile(props: Props){
 const bObj = typeof props.brand ==="object" ? props.brand : null;
 const name = props.name || bObj?.name || (typeof props.brand ==="string" ? props.brand : "Brand");
 const slug = props.slug || bObj?.slug || name.toLowerCase().split(" ").join("-").split("+").join("");
-const withLogo = ["alight-motion","apple-music","canva","capcut","chatgpt","claude","disney","gemini","iqiyi","netflix","perplexity","spotify","vidio","viu","youtube"].includes(slug); const svgLogo = ["claude","gemini","perplexity","spotify","youtube"].includes(slug); const hasLogo = Boolean(props.logo || bObj?.logo || withLogo);
-const src = (props.logo || bObj?.logo || "/logos/" + slug + (svgLogo ? ".svg" : ".png"));
+const match = ["alight-motion","apple-music","canva","capcut","chatgpt","claude","disney","gemini","iqiyi","netflix","perplexity","spotify","vidio","viu","youtube"].find(function(s){ return slug.indexOf(s)===0; }); const withLogo = Boolean(match); const svgLogo = ["claude","gemini","perplexity","spotify","youtube"].includes(match || ""); const hasLogo = Boolean(props.logo || bObj?.logo || withLogo);
+const src = (props.logo || bObj?.logo || "/logos/" + (match || slug) + (svgLogo ? ".svg" : ".png"));
 const size = props.large ? 88 : (props.size || 88);
 const Icon = props.category ==="GAME" ? Play : Shield;
 return (

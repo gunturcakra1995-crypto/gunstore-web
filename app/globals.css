@@ -13,3 +13,5 @@ body { background: #0A0A0F; }
 .brand-marquee-track{animation: marquee 20s linear infinite;}
 @keyframes marquee{from{transform: translateX(0);}to{transform: translateX(-50%);}}
 .chip-blur{backdrop-filter: blur(8px);}
+
+.brand-tile img { width:100%; height:100%; object-fit:contain; display:block; }

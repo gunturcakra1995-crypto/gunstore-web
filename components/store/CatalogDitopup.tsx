@@ -30,7 +30,7 @@ export function CatalogDitopup(){
         <div style={{ display:"grid", gridTemplateColumns:"repeat(2,1fr)", gap:12 }}>
           {filtered.map((p:any,i:number)=>(
             <div key={p.displayName} onClick={()=>setSelected(p)} className="animate-fadeUp" style={{ animationDelay:`${i*60}ms`, display:"flex", flexDirection:"column", gap:10, padding:14, borderRadius:20, border:"1px solid rgba(201,162,39,.35)", background:"linear-gradient(160deg, rgba(255,255,255,.06), rgba(0,0,0,.6))", boxShadow:"0 8px 30px rgba(0,0,0,.35)", cursor:p.totalStock===0?"not-allowed":"pointer", transition:"transform .2s, box-shadow .2s" } as any} onMouseEnter={e=>{ (e.currentTarget as any).style.transform="translateY(-3px)"; (e.currentTarget as any).style.boxShadow="0 12px 40px rgba(201,162,39,.25)"; }} onMouseLeave={e=>{ (e.currentTarget as any).style.transform="none"; (e.currentTarget as any).style.boxShadow="0 8px 30px rgba(0,0,0,.35)"; }}>
-              <BrandTile name={p.displayName} />
+              <BrandTile name={p.displayName} slug={p.brandSlug} />
               <div style={{ fontSize:16, fontWeight:600, lineHeight:1.25 }} className="line-clamp-2">{p.displayName}</div>
               <div style={{ fontSize:11, opacity:.7 }}>{p.variants.length} varian • {p.cat} {p.isHead && <span title={p.headInfo}>• Akun Utama</span>}</div>
               <div><StockBadge stock={p.totalStock} /></div>
