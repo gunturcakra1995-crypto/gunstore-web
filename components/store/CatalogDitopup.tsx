@@ -1,6 +1,5 @@
 "use client";
 import WebCheckout from "@/components/WebCheckout";
-import { useState } from "react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 export function CatalogDitopup() {
