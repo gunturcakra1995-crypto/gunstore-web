@@ -1,16 +1,25 @@
-
 "use client";
 import Image from "next/image";
-import { 【entity-SiNetflix¦canonical_name=netflix】, SiSpotify, SiCanva, SiYoutube, SiApple, SiOpenai } from "react-icons/si";
-const ICON_MAP: Record<string, any> = { 【entity-netflix¦canonical_name=netflix】: 【entity-SiNetflix¦canonical_name=netflix】, 【entity-spotify¦canonical_name=spotify】: SiSpotify, canva: SiCanva, youtube: SiYoutube, " apple-music": SiApple, chatgpt: SiOpenai };
+import * as SiIcons from "react-icons/si";
 function isDark(hex:string){ const h=(hex||"#C9A227").replace("#",""); const r=parseInt(h.substring(0,2),16), g=parseInt(h.substring(2,4),16), b=parseInt(h.substring(4,6),16); return (0.299*r+0.587*g+0.114*b)/255 < 0.35; }
+function getIcon(slug:string){
+  const m: Record<string,string> = {};
+  m["netflix"] = "SiNetflix";
+  m["spotify"] = "SiSpotify";
+  m["canva"] = "SiCanva";
+  m["youtube"] = "SiYoutube";
+  m["apple-music"] = "SiApple";
+  m["chatgpt"] = "SiOpenai";
+  const k = m[slug];
+  return k ? (SiIcons as any)[k] : null;
+}
 export default function BrandTile({ brand, name, size=72, large=false }: { brand?: any, name?: string, size?: number, large?: boolean }){
   const slug = brand?.slug || (name||"").toLowerCase().replace(/[^a-z0-9]/g,"-");
   const label = brand?.name || name || "?";
   const color = brand?.color || "#C9A227";
   const logoColor = brand?.logoColor || (isDark(color) ? "#FFFFFF" : color);
   const glow = color.toLowerCase()==="#000000" ? "#C9A227" : color;
-  const IconComp = ICON_MAP[slug];
+  const IconComp = getIcon(slug);
   const s = large ? 110 : size;
   return (
     <div style={{ position:"relative", width:s, height:s, borderRadius:16, background:"linear-gradient(135deg, rgba(255,255,255,.08), #0a0a0a)", border:"1px solid "+glow+"55", boxShadow:"0 0 20px "+glow+"33", display:"flex", alignItems:"center", justifyContent:"center", overflow:"hidden", flexShrink:0 }}>
