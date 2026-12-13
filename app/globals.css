@@ -7,3 +7,9 @@ body { background: #0A0A0F; }
 .marquee { animation: marquee 20s linear infinite; }
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .gold-text { background: linear-gradient(90deg, #E8C47C, #D4AF7A, #7C6CFF); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.brand-tile-shine{position:absolute;inset:0;opacity:0;}
+.brand-tile:hover .brand-tile-shine, .brand-tile:active .brand-tile-shine{opacity:1;}
+@media (prefers-reduced-motion: reduce){.brand-tile-shine{display:none;}}
+.brand-marquee-track{animation: marquee 20s linear infinite;}
+@keyframes marquee{from{transform: translateX(0);}to{transform: translateX(-50%);}}
+.chip-blur{backdrop-filter: blur(8px);}

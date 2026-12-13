@@ -22,7 +22,7 @@ export function parseProduct(raw:any, brands:Brand[]=[]){
   if(brand) base = brand.name; else base = titleCase(base.replace(/HEAD/gi,"").trim() || base);
   const isHead = /HEAD/i.test(rawName);
   const requiresTarget = brand ? NEED_TARGET.includes(brand.slug) : / netflix| spotify|youtube| disney|viu| vidio/i.test(rawName);
-  return { id:String(raw.id||raw.slug||""), slug:String(raw.slug||raw.id||""), rawName, displayName:base, variant:variant||"Private", isHead, headInfo:isHead?"Akun utama (Head) - privasi penuh, bukan sharing":"", cat:raw.cat||raw.category||"Aplikasi Premium", sell:Number(raw.sell ?? raw.price ?? 0), stock:Number(raw.stock ?? 0), brand, brandId: brand?brand.id:null, needsLogo: !brand, khilmiImageCandidate: extractKhilmiImageCandidate(raw), requiresTarget };
+  return { id:String(raw.id||raw.slug||""), slug:String(raw.slug||raw.id||""), rawName, displayName: formatDisplayName(base), variant:variant||"Private", isHead, headInfo:isHead?"Akun utama (Head) - privasi penuh, bukan sharing":"", cat:raw.cat||raw.category||"Aplikasi Premium", sell:Number(raw.sell ?? raw.price ?? 0), stock:Number(raw.stock ?? 0), brand, brandId: brand?brand.id:null, needsLogo: !brand, khilmiImageCandidate: extractKhilmiImageCandidate(raw), requiresTarget };
 }
 export function groupProducts(list:any[], brands:Brand[]=[]){
   const map = new Map<string, any>();
@@ -30,3 +30,21 @@ export function groupProducts(list:any[], brands:Brand[]=[]){
   return Array.from(map.values());
 }
 export function getChannels(){ return [{id:"qris",name:"QRIS",desc:"Semua e-wallet & bank",icon:"📱"}]; }
+export function formatDisplayName(raw: string){
+var t=raw.trim();
+var p=t.split(" ");
+var o="";
+for(var i=0;i!=p.length;i++){
+var w=p[i];
+var l=w.toLowerCase();
+if(l==="capcut")w="CapCut";
+else if(l==="vpn")w="VPN";
+else if(l==="vip")w="VIP";
+else w=w.charAt(0).toUpperCase()+w.slice(1).toLowerCase();
+o+=w+" ";
+}
+o=o.trim();
+if(o==="Alightmotion")o="Alight Motion";
+if(o==="Vpn Surfshark")o="Surfshark VPN";
+return o;
+}
