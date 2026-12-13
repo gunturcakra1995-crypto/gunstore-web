@@ -27,6 +27,6 @@ export function parseProduct(raw:any, brands:Brand[]=[]){
 export function groupProducts(list:any[], brands:Brand[]=[]){
   const map = new Map<string, any>();
   for(const p of list){ const parsed = parseProduct(p, brands); const key = parsed.displayName.toLowerCase(); if(!map.has(key)){ map.set(key,{ ...parsed, variants:[parsed], minSell:parsed.sell, totalStock:parsed.stock }); } else { const g=map.get(key); g.variants.push(parsed); g.minSell=Math.min(g.minSell,parsed.sell); g.totalStock+=parsed.stock; } }
-  return [...map.values()];
+  return Array.from(map.values());
 }
 export function getChannels(){ return [{id:"qris",name:"QRIS",desc:"Semua e-wallet & bank",icon:"📱"}]; }
