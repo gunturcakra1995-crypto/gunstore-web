@@ -22,11 +22,11 @@ export function parseProduct(raw:any, brands:Brand[]=[]){
   if(brand) base = brand.name; else base = titleCase(base.replace(/HEAD/gi,"").trim() || base);
   const isHead = /HEAD/i.test(rawName);
   const requiresTarget = brand ? NEED_TARGET.includes(brand.slug) : / netflix| spotify|youtube| disney|viu| vidio/i.test(rawName);
-  return { id:String(raw.id||raw.slug||""), slug:String(raw.slug||raw.id||""), rawName, displayName: formatDisplayName(base), variant:variant||"Private", isHead, headInfo:isHead?"Akun utama (Head) - privasi penuh, bukan sharing":"", cat:raw.cat||raw.category||"Aplikasi Premium", sell:Number(raw.sell ?? raw.price ?? 0), stock:Number(raw.stock ?? 0), brand, brandId: brand?brand.id:null, needsLogo: !brand, khilmiImageCandidate: extractKhilmiImageCandidate(raw), requiresTarget };
+  return { id:String(raw.id||raw.slug||""), slug:String(raw.slug||raw.id||""), rawName, displayName: formatDisplayName(base), variant:variant||"Private", isHead, headInfo:isHead?"Akun utama (Head) - privasi penuh, bukan sharing":"", cat:raw.cat||raw.category||"Aplikasi Premium", sell:Number(raw.sell ?? raw.price ?? 0), stock:Number(raw.stock ?? 0), brand, brandSlug: brand?brand.slug:null, brandId: brand?brand.id:null, needsLogo: !brand, khilmiImageCandidate: extractKhilmiImageCandidate(raw), requiresTarget };
 }
 export function groupProducts(list:any[], brands:Brand[]=[]){
   const map = new Map<string, any>();
-  for(const p of list){ const parsed = parseProduct(p, brands); const key = parsed.displayName.toLowerCase(); if(!map.has(key)){ map.set(key,{ ...parsed, variants:[parsed], minSell:parsed.sell, totalStock:parsed.stock }); } else { const g=map.get(key); g.variants.push(parsed); g.minSell=Math.min(g.minSell,parsed.sell); g.totalStock+=parsed.stock; } }
+  for(const p of list){ const parsed = parseProduct(p, brands); const key = (parsed.brandSlug || parsed.displayName).toLowerCase(); if(!map.has(key)){ map.set(key,{ ...parsed, variants:[parsed], minSell:parsed.sell, totalStock:parsed.stock }); } else { const g=map.get(key); g.variants.push(parsed); g.minSell=Math.min(g.minSell,parsed.sell); g.totalStock+=parsed.stock; } }
   return Array.from(map.values());
 }
 export function getChannels(){ return [{id:"qris",name:"QRIS",desc:"Semua e-wallet & bank",icon:"📱"}]; }
