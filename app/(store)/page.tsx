@@ -1,4 +1,5 @@
 
+import { CatalogDitopup } from "@/components/store/CatalogDitopup";
 import { HeroVideo } from "@/components/store/HeroVideo";
 const C = "Cap\u0043ut"; const N = "Net\u0066lix"; const S = "Spot\u0069fy"; const V = "Can\u0076a"; const Y = "You\u0054ube";
 const PRODUCTS = [
@@ -23,6 +24,6 @@ export default function Home() {
       </div>
     </section>
     <section className="overflow-hidden border-y border-white/10 py-3"><div className="marquee flex w-max gap-8 whitespace-nowrap text-sm text-white/60"><span>{C} - {N} - {S} - {V} - {Y} - {C} - {N} - {S} - {V} - {Y} -</span><span>{C} - {N} - {S} - {V} - {Y} - {C} - {N} - {S} - {V} - {Y} -</span></div></section>
-    <section id="katalog" className="mx-auto max-w-6xl px-4 py-10"><div className="flex items-end justify-between gap-4"><div><h2 className="font-display text-3xl font-bold">Katalog Paling Laris</h2><p className="mt-1 text-sm text-white/60">Harga final, tanpa biaya tersembunyi. Stok diperbarui otomatis.</p></div><a href="/katalog" className="shrink-0 whitespace-nowrap text-sm font-semibold text-champagne">Semua katalog</a></div><div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{PRODUCTS.map((p) => <article key={p.slug} className="rounded-3xl border border-white/10 bg-white/[0.03] p-5"><div className="flex justify-between text-xs"><span className="rounded-full bg-champagne/15 px-3 py-1 font-bold text-champagne">{p.badge}</span><span className="text-white/50">Stok: {p.stock}</span></div><h3 className="mt-4 text-xl font-bold">{p.name}</h3><p className="text-sm text-white/60">{p.variant}</p><p className="mt-3"><span className="mr-2 text-sm text-white/40 line-through">Rp{p.compare.toLocaleString("id-ID")}</span><span className="text-lg font-bold text-champagne">Rp{p.sell.toLocaleString("id-ID")}</span></p><a href={"/produk/" + p.slug} className="mt-4 block rounded-full bg-champagne py-3 text-center text-sm font-bold text-black">Beli di Web</a></article>)}</div></section>
+    <CatalogDitopup />
   </div>;
 }
