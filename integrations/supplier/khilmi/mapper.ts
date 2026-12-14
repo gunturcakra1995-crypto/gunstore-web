@@ -45,6 +45,6 @@ o+=w+" ";
 }
 o=o.trim();
 if(o==="Alightmotion")o="Alight Motion";
-if(o==="Vpn Surfshark")o="Surfshark VPN";
+if(o==="VPN Surfshark")o="Surfshark VPN";
 return o;
 }
